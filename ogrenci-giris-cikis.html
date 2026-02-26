@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSTİM Teknik Üniversitesi - Öğrenci Giriş/Çıkış</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #8B1A1A;
+    --blue: #2563EB;
+    --blue-dark: #1d4ed8;
+    --bg: #EEF2F7;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #94a3b8;
+    --card-shadow: 0 8px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+    --input-bg: #f1f5f9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    color: var(--text);
+  }
+ body {
+  background: linear-gradient(-45deg, #e2e8f0, #f8fafc, #e0f2fe, #f1f5f9);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+  /* NAVBAR */
+  nav {
+    background: var(--white);
+    padding: 0 40px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 0 #e2e8f0;
+  }
+
+  .logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  }
+
+  .logo-img {
+    width: 180px;   /* istediğin boyut */
+    height: auto;
+  }
+
+  .logo-text .top {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--red);
+    letter-spacing: 2px;
+  }
+
+  .logo-text .bottom {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #64748b;
+  }
+
+  .nav-buttons {
+    display: flex;
+    gap: 8px;
+  }
+
+  .nav-btn {
+    padding: 10px 24px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .nav-btn.active {
+    background: var(--white);
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .nav-btn.active.selected, .nav-btn:hover {
+    background: var(--blue);
+    color: var(--white);
+    border-color: var(--blue);
+  }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* MAIN CONTAINER */
+  .main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 80px);
+    padding: 40px 20px;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 50px 48px;
+    width: 100%;
+    max-width: 680px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 3px;
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--text);
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 16px;
+  }
+
+  input {
+    width: 100%;
+    background: var(--input-bg);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 18px 22px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  input::placeholder {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  input:focus {
+    border-color: var(--blue);
+    background: var(--white);
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 22px;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 14px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .submit-btn:hover { background: var(--blue-dark); }
+  .submit-btn:active { transform: scale(0.99); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--text);
+    color: var(--white);
+    padding: 16px 32px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    z-index: 999;
+    transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+    white-space: nowrap;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.success { background: #16a34a; }
+  .toast.error { background: #dc2626; }
+  .toast.info { background: var(--blue); }
+
+  /* ADMIN */
+  .admin-main {
+    padding: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+  }
+
+  .admin-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 12px;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: none;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary { background: var(--blue); color: white; }
+  .btn-primary:hover { background: var(--blue-dark); }
+
+  .btn-danger { background: #fef2f2; color: #dc2626; }
+  .btn-danger:hover { background: #dc2626; color: white; }
+
+  .btn-green { background: #f0fdf4; color: #16a34a; }
+  .btn-green:hover { background: #16a34a; color: white; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--blue);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+
+  .table-wrapper {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead {
+    background: var(--bg);
+  }
+
+  th {
+    padding: 16px 20px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  td {
+    padding: 16px 20px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  tr:hover td { background: #f8fafc; }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .badge-in { background: #dcfce7; color: #16a34a; }
+  .badge-out { background: #fee2e2; color: #dc2626; }
+
+  /* ADMIN LOGIN */
+  .admin-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 80px);
+    padding: 40px 20px;
+  }
+
+  .admin-login .card { max-width: 420px; }
+
+  /* QR PAGE */
+  .qr-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 80px);
+    padding: 40px 20px;
+  }
+
+  .qr-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 48px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    max-width: 500px;
+    width: 100%;
+  }
+
+  .qr-card h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+
+  .qr-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 32px;
+    font-weight: 500;
+  }
+
+  #qr-canvas {
+    border-radius: 16px;
+    border: 3px solid var(--bg);
+    margin-bottom: 24px;
+  }
+
+  .qr-url {
+    background: var(--bg);
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--blue);
+    font-weight: 600;
+    word-break: break-all;
+    margin-bottom: 20px;
+  }
+
+  /* No records */
+  .empty {
+    text-align: center;
+    padding: 60px;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 600px) {
+    .card { padding: 32px 24px; }
+    .input-row { flex-direction: column; }
+    .stats { grid-template-columns: 1fr; }
+    nav { padding: 0 20px; }
+    .admin-main { padding: 24px 16px; }
+    .admin-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">
+  <img src="ostim-logo.png" alt="OSTİM Teknik Üniversitesi Logo" class="logo-img">
+  </div>
+
+  <div class="nav-center">
+    <h1>CEZERİ LABORATUVARI</h1>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="nav-btn active selected" onclick="showPage('student')">GİRİŞ</button>
+    <button class="nav-btn active" onclick="showPage('admin-login')">YÖNETİCİ</button>
+  </div>
+</nav>
+
+<!-- STUDENT PAGE -->
+<div id="page-student" class="page active">
+  <div class="main">
+    <div class="card">
+      <div class="card-title">ÖĞRENCİ GİRİŞ / ÇIKIŞ</div>
+      <div class="input-group">
+        <input type="text" id="numara" placeholder="NUMARA" maxlength="20">
+        <div class="input-row">
+          <input type="text" id="ad" placeholder="AD">
+          <input type="text" id="soyad" placeholder="SOYAD">
+        </div>
+      </div>
+      <button class="submit-btn" onclick="handleStudentSubmit()">SİSTEME İŞLE</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN PAGE -->
+<div id="page-admin-login" class="page">
+  <div class="admin-login">
+    <div class="card">
+      <div class="card-title">YÖNETİCİ GİRİŞİ</div>
+      <div class="input-group">
+        <input type="text" id="admin-user" placeholder="KULLANICI ADI">
+        <input type="password" id="admin-pass" placeholder="ŞİFRE">
+      </div>
+      <button class="submit-btn" onclick="adminLogin()">GİRİŞ YAP</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL PAGE -->
+<div id="page-admin" class="page">
+  <div class="admin-main">
+    <div class="admin-header">
+      <div class="admin-title">YÖNETİCİ PANELİ</div>
+      <div class="btn-group">
+        <button class="btn btn-green" onclick="showPage('qr')">📱 QR KOD</button>
+        <button class="btn btn-primary" onclick="exportCSV()">⬇ CSV İNDİR</button>
+        <button class="btn btn-danger" onclick="adminLogout()">ÇIKIŞ</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-total">0</div>
+        <div class="stat-label">Toplam Kayıt</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-inside">0</div>
+        <div class="stat-label">İçeride</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-today">0</div>
+        <div class="stat-label">Bugünkü İşlem</div>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Numara</th>
+            <th>Ad Soyad</th>
+            <th>İşlem</th>
+            <th>Tarih</th>
+            <th>Saat</th>
+          </tr>
+        </thead>
+        <tbody id="records-table"></tbody>
+      </table>
+      <div class="empty" id="empty-msg" style="display:none">Henüz kayıt bulunmuyor.</div>
+    </div>
+  </div>
+</div>
+
+<!-- QR CODE PAGE -->
+<div id="page-qr" class="page">
+  <div class="qr-main">
+    <div class="qr-card">
+      <h2>QR KOD</h2>
+      <p>Bu QR kodu giriş kapısına asın. Öğrenciler tarayarak doğrudan sisteme ulaşabilir.</p>
+      <canvas id="qr-canvas" width="256" height="256"></canvas>
+      <div class="qr-url" id="qr-url-display"></div>
+      <button class="btn btn-primary" onclick="downloadQR()" style="width:100%;padding:16px;font-size:16px">QR İNDİR (PNG)</button>
+      <br><br>
+      <button class="btn btn-danger" onclick="showPage('admin')" style="width:100%;padding:12px">← GERİ DÖN</button>
+    </div>
+  </div>
+</div>
+
+<!-- QR Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+// ========== DATA ==========
+let records = JSON.parse(localStorage.getItem('ostim_records') || '[]');
+
+function saveRecords() {
+  localStorage.setItem('ostim_records', JSON.stringify(records));
+}
+
+// ========== NAVIGATION ==========
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  if (page === 'admin') renderTable();
+  if (page === 'qr') renderQR();
+}
+
+// ========== TOAST ==========
+function toast(msg, type = 'info') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast ' + type;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+// ========== STUDENT ==========
+function normalize(str) {
+  // Türkçe karakterleri destekleyen büyük harf dönüşümü
+  return str.trim()
+    .replace(/i/g, 'İ')
+    .replace(/ı/g, 'I')
+    .toUpperCase();
+}
+
+function handleStudentSubmit() {
+  const numara = normalize(document.getElementById('numara').value);
+  const ad = normalize(document.getElementById('ad').value);
+  const soyad = normalize(document.getElementById('soyad').value);
+
+  if (!numara || !ad || !soyad) {
+    toast('Lütfen tüm alanları doldurun.', 'error');
+    return;
+  }
+
+  // Bu numarayla daha önce kayıt var mı?
+  const studentRecords = records.filter(r => r.numara === numara);
+
+  // İSİM EŞLEŞME KONTROLÜ
+  if (studentRecords.length > 0) {
+    const kayitliAd = studentRecords[0].ad;
+    const kayitliSoyad = studentRecords[0].soyad;
+    if (ad !== kayitliAd || soyad !== kayitliSoyad) {
+      toast(`⚠ İsim uyuşmuyor! Bu numara "${kayitliAd} ${kayitliSoyad}" adına kayıtlı.`, 'error');
+      return;
+    }
+  }
+
+  // İÇERİDE/DIŞARIDA MANTIĞI
+  const lastRecord = studentRecords[studentRecords.length - 1];
+  const isInside = lastRecord && lastRecord.islem === 'GİRİŞ';
+
+  const islem = isInside ? 'ÇIKIŞ' : 'GİRİŞ';
+  const now = new Date();
+  const tarih = now.toLocaleDateString('tr-TR');
+  const saat = now.toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+
+  records.push({ numara, ad, soyad, islem, tarih, saat, timestamp: now.getTime() });
+  saveRecords();
+
+  if (islem === 'GİRİŞ') {
+    toast(`✓ Hoş geldiniz, ${ad} ${soyad}! Giriş kaydedildi.`, 'success');
+  } else {
+    toast(`✓ Güle güle, ${ad} ${soyad}! Çıkış kaydedildi.`, 'info');
+  }
+
+  document.getElementById('numara').value = '';
+  document.getElementById('ad').value = '';
+  document.getElementById('soyad').value = '';
+}
+
+// ========== ADMIN ==========
+const ADMIN_USER = 'admin';
+const ADMIN_PASS = 'ostim2024';
+
+function adminLogin() {
+  const u = document.getElementById('admin-user').value;
+  const p = document.getElementById('admin-pass').value;
+  if (u === ADMIN_USER && p === ADMIN_PASS) {
+    showPage('admin');
+  } else {
+    toast('Kullanıcı adı veya şifre hatalı!', 'error');
+  }
+}
+
+function adminLogout() {
+  document.getElementById('admin-user').value = '';
+  document.getElementById('admin-pass').value = '';
+  showPage('student');
+}
+
+function renderTable() {
+  const tbody = document.getElementById('records-table');
+  const emptyMsg = document.getElementById('empty-msg');
+
+  if (records.length === 0) {
+    tbody.innerHTML = '';
+    emptyMsg.style.display = 'block';
+  } else {
+    emptyMsg.style.display = 'none';
+    tbody.innerHTML = records.slice().reverse().map((r, i) => `
+      <tr>
+        <td style="color:var(--muted);font-size:12px">${records.length - i}</td>
+        <td><strong>${r.numara}</strong></td>
+        <td>${r.ad} ${r.soyad}</td>
+        <td><span class="badge ${r.islem === 'GİRİŞ' ? 'badge-in' : 'badge-out'}">${r.islem}</span></td>
+        <td>${r.tarih}</td>
+        <td>${r.saat}</td>
+      </tr>
+    `).join('');
+  }
+
+  // Stats
+  document.getElementById('stat-total').textContent = records.length;
+
+  const today = new Date().toLocaleDateString('tr-TR');
+  const todayRecords = records.filter(r => r.tarih === today);
+  document.getElementById('stat-today').textContent = todayRecords.length;
+
+  // Count inside: for each student, check if their last action is GİRİŞ
+  const studentMap = {};
+  records.forEach(r => { studentMap[r.numara] = r.islem; });
+  const inside = Object.values(studentMap).filter(v => v === 'GİRİŞ').length;
+  document.getElementById('stat-inside').textContent = inside;
+}
+
+function exportCSV() {
+  if (records.length === 0) { toast('Dışa aktarılacak kayıt yok.', 'error'); return; }
+  const header = 'Numara,Ad,Soyad,İşlem,Tarih,Saat\n';
+  const rows = records.map(r => `${r.numara},${r.ad},${r.soyad},${r.islem},${r.tarih},${r.saat}`).join('\n');
+  const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ostim_kayitlar_${new Date().toLocaleDateString('tr-TR').replace(/\./g,'-')}.csv`;
+  a.click();
+  toast('CSV indirildi!', 'success');
+}
+
+// ========== QR CODE ==========
+let qrGenerated = false;
+
+function renderQR() {
+  const url = window.location.href.split('?')[0];
+  document.getElementById('qr-url-display').textContent = url;
+
+  if (qrGenerated) return;
+  qrGenerated = true;
+
+  const canvas = document.getElementById('qr-canvas');
+  const ctx = canvas.getContext('2d');
+
+  // Generate QR using qrcodejs into a temp div then draw
+  const tmpDiv = document.createElement('div');
+  document.body.appendChild(tmpDiv);
+
+  new QRCode(tmpDiv, {
+    text: url,
+    width: 256,
+    height: 256,
+    colorDark: '#1e293b',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  setTimeout(() => {
+    const img = tmpDiv.querySelector('img');
+    if (img) {
+      img.onload = () => { ctx.drawImage(img, 0, 0, 256, 256); };
+      if (img.complete) ctx.drawImage(img, 0, 0, 256, 256);
+    }
+    document.body.removeChild(tmpDiv);
+  }, 200);
+}
+
+function downloadQR() {
+  const canvas = document.getElementById('qr-canvas');
+  const a = document.createElement('a');
+  a.download = 'ostim-qr-kod.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+}
+
+// ========== KEYBOARD ==========
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const activePage = document.querySelector('.page.active').id;
+    if (activePage === 'page-student') handleStudentSubmit();
+    if (activePage === 'page-admin-login') adminLogin();
+  }
+});
+</script>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+</body>
+</html>
